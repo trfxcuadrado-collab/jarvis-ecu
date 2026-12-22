@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="tit" viewBox="0 0 1200 334" width="1200" height="334">
+<title id="tit">Jarvis · ECU QA · Adrián Turcitu Cuadrado</title>
+<rect width="1200" height="334" rx="14" fill="#0c2036"/>
+<g transform="translate(646,8) scale(.94)">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#365268" stroke-width=".7" fill="none"/></pattern>
+<linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#567990"/><stop offset="1" stop-color="#1b364f"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#b9cddd"/><stop offset="1" stop-color="#48667d"/></linearGradient>
+<linearGradient id="pin"><stop stop-color="#f8d492"/><stop offset="1" stop-color="#ba7d22"/></linearGradient>
+<g id="bolt"><ellipse rx="9" ry="5.6" fill="#15293d" stroke="#8caac0"/><ellipse cy="-2" rx="6" ry="3.3" fill="#c0d0da"/><path d="M-3 -3L3 -1M-3 -1L3 -3" stroke="#435e76" stroke-width="1.2"/></g>
+<g id="plug"><rect width="99" height="45" x="0" y="0" rx="4" stroke="#b3c2ca" fill="#0c1e30" stroke-width="1.6"/><path d="M5 38V6H94V38Z" stroke="#56758b" fill="#091624"/><path d="M8 36V9H91" stroke="#375266" fill="none"/><path d="M12 15H89M12 23H89M12 31H89" stroke="url(#pin)" stroke-width="3" stroke-dasharray="3 4"/></g>
+<g id="fin"><path d="M0 0L119 55V61L0 6Z" fill="#102a43"/><path d="M0 0L119 55L125 52L6 -3Z" fill="url(#rim)"/><path d="M119 55V61L125 58V52Z" fill="#294960"/></g>
+</defs>
+<rect x="34" y="10" width="468" height="319" fill="url(#grid)" opacity=".55"/>
+<g fill="none" stroke="#648199" stroke-width="1"><path d="M20 186L261 307 512 174M20 212L261 333M258 15L486 118V241M119 77L101 68H39M392 259L420 279H502" stroke-dasharray="4 5"/></g>
+<path d="M60 187L268 286 467 181V137L258 43 60 141Z" fill="#182f45" stroke="#7894a7" stroke-width="2"/>
+<path d="M60 142L268 238 467 137 258 43Z" fill="url(#top)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M60 155L268 252 467 150M60 180L268 277 467 173" stroke="#6c8c9f" stroke-width="2" fill="none"/>
+<path d="M94 141L259 58 432 137 268 221Z" fill="#263e55" stroke="#95acba" stroke-width="2"/>
+<path d="M104 136L259 60 421 134 268 211Z" fill="url(#top)" stroke="#7696ad"/>
+<g transform="translate(126 134)"><use xlink:href="#fin"/><use xlink:href="#fin" x="14" y="-7"/><use xlink:href="#fin" x="28" y="-14"/><use xlink:href="#fin" x="42" y="-21"/><use xlink:href="#fin" x="56" y="-28"/><use xlink:href="#fin" x="70" y="-35"/><use xlink:href="#fin" x="84" y="-42"/><use xlink:href="#fin" x="98" y="-49"/><use xlink:href="#fin" x="112" y="-56"/></g>
+<path d="M77 154L51 169V219L256 315 285 299V249Z" fill="#14273b" stroke="#728da2" stroke-width="1.4"/>
+<path d="M77 154L51 169 256 265 285 249Z" fill="#354e65" stroke="#8ca3b2"/>
+<g transform="matrix(.96 .45 0 1 56 172)"><use xlink:href="#plug"/><use xlink:href="#plug" x="105"/></g>
+<g fill="#7392a5"><use xlink:href="#bolt" x="79" y="142"/><use xlink:href="#bolt" x="444" y="138"/><use xlink:href="#bolt" x="259" y="53"/><use xlink:href="#bolt" x="266" y="226"/></g>
+<g stroke="#e2b569" fill="none" stroke-width="1.5"><path d="M350 129L430 57H501M149 239L86 275H12"/><circle cx="350" cy="129" r="4" fill="#fad797"/><circle cx="149" cy="239" r="4" fill="#fad797"/></g>
+<g font-family="monospace" font-size="15" fill="#f3c574"><text x="433" y="49">ECU</text><text x="12" y="298">DEMO-A</text></g></g>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="54" y="65" font-size="21" letter-spacing="3.5" font-weight="bold" fill="#edb859">AUTOMOTIVE QA</text>
+<text x="49" y="177" font-size="109" letter-spacing="-5" font-weight="bold" fill="#ffffff">Jarvis</text>
+<text x="55" y="234" font-size="33" fill="#eef5fa">ECU comparison &amp; testing</text>
+<text x="56" y="290" font-size="20" fill="#abc2d7">Adrián Turcitu Cuadrado</text></g></svg>

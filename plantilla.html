@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis · Pruebas de ECUs | Adrián Turcitu Cuadrado</title>
+<meta name="description" content="Una muestra interactiva de cómo se comparan configuraciones de centralitas. Validación electrónica y pruebas funcionales de automoción.">
+<style>
+:root{--ink:#102740;--deep:#0c2137;--muted:#496479;--a:#e5b55c;--teal:#08665d;--line:#d6e0e5;--paper:#f2f5f6;--mono:ui-monospace,'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;color:var(--ink);font:1rem/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--paper)}.wrap{width:min(1120px,91vw);margin:auto}header{background:var(--deep);color:#fff}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}a:hover{text-decoration-color:var(--a)}
+nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav{padding:21px 0;border-bottom:1px solid #ffffff24;font-size:.95rem}nav .actions{gap:26px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.brand{font-weight:620;letter-spacing:-.02em;display:flex;gap:12px;align-items:center}.icon{width:37px;display:inline-block}p{margin:0}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:12px;padding:52px 0 56px}
+.eyebrow{font:600 .85rem/1.35 var(--mono);letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
+header .eyebrow,footer .eyebrow{color:var(--a)}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.1;margin:0}h1{font-size:clamp(3.4rem,6.6vw,5.8rem);margin:14px 0 18px;font-weight:650}h1 span{display:block;font-size:clamp(1.7rem,3.3vw,2.95rem);margin-top:5px;font-weight:440;letter-spacing:-.037em}
+.lead{max-width:48ch;color:#d0dfed;font-size:1.1rem;line-height:1.58;margin-bottom:26px}
+.hero .actions{justify-content:flex-start;gap:24px}
+button,.btn,select{font:inherit;font-weight:600;cursor:pointer;background:white;color:var(--ink);padding:10px 16px;border:1px solid #b1c2cc;border-radius:6px;min-height:44px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--teal);box-shadow:0 2px 6px #15314919}
+.btn{background:var(--a);border:0;padding:13px 22px}.btn:hover{background:#ffcb6b}.hero a:not(.btn){color:#e1ebf3}
+:focus-visible{outline:3px solid #cb8526;outline-offset:3px}.hero svg{display:block;width:100%;height:auto}
+section{padding:50px 0}section+section{padding-top:0}h2{font-size:clamp(1.7rem,3.2vw,2.45rem);margin:9px 0 12px}
+.sub{color:var(--muted);max-width:74ch}.board{margin-top:24px;background:white;border:1px solid var(--line);border-radius:11px;box-shadow:0 5px 16px #163a5607;overflow:hidden}
+.tools{padding:20px 24px;display:flex;gap:25px;align-items:end;flex-wrap:wrap}.tools>div:first-child{flex:1;min-width:0}label,.lbl{font-size:.875rem;display:block;font-weight:600;color:var(--muted);margin-bottom:7px}
+select{appearance:none;display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:38px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='12' viewBox='0 0 17 12'%3E%3Cpath d='M2 3l6 6 6-6' fill='none' stroke='%23102740' stroke-width='2'/%3E%3C/svg%3E") right 13px center no-repeat}
+.seg{display:flex;isolation:isolate}.seg button{border-radius:0;min-width:49px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}.seg button+button{margin-left:-1px}.seg button[aria-pressed=true],.solid{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.42;cursor:default}
+.tbox{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{border-top:1px solid var(--line);padding:13px 24px}thead th{font-size:.88rem;color:#406075;background:#f3f7f9;font-weight:600}td{font:1rem/1.5 var(--mono)}tbody th{font-weight:600}td.diff{background:#fff1cf;color:#834000;font-weight:bold}.active{background:#e2f4ee}tr.active th{color:#075b50}.opt{padding:21px 24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.opt strong{font-size:1.1rem;display:block;line-height:1.3}.note{background:#e9f2f8;padding:18px 24px;color:#183d5a;line-height:1.6}
+.toolbar{padding:16px 24px;color:var(--muted);font-size:.91rem}.ok{color:var(--teal)}.warn{color:#8e4a01}
+.testhead{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px}#testSummary{display:block;margin:20px 0 0;color:var(--teal);font-weight:600}
+details{margin-top:16px;border-top:1px solid #c5d3dc;border-bottom:1px solid #c5d3dc}summary{cursor:pointer;padding:15px 0;font-weight:600}.checks{display:grid;gap:0 24px;grid-template-columns:1fr 1fr;padding:0 0 12px}
+.check{display:flex;align-items:center;gap:12px;border:0;text-align:left;background:transparent;font-size:.95rem;font-weight:450;padding:11px 5px;border-top:1px solid var(--line);border-radius:0}.check b{font:500 .84rem var(--mono);white-space:nowrap}.check:hover{background:white}
+footer{padding:45px 0;background:var(--ink);color:white}footer .wrap{display:grid;grid-template-columns:.75fr 1fr;gap:35px}footer p{color:#d8e6f0;margin-bottom:18px}footer a{color:var(--a)}footer h2{max-width:14ch}footer .actions{justify-content:flex-start;gap:25px}
+@media(max-width:850px){.hero{grid-template-columns:1.1fr 1fr}.tools>div:first-child{flex-basis:100%}.tools{gap:15px}.checks{grid-template-columns:1fr}.opt{gap:14px}th,td{padding:12px}.testhead{grid-template-columns:1fr}.testhead .actions{justify-content:flex-start}}
+@media(max-width:690px){nav{padding:15px 0}nav .actions a:not(:last-child){display:none}nav .actions{gap:8px}.hero{grid-template-columns:1fr;padding:36px 0 10px}.hero svg{max-width:350px;margin:auto}.lead{font-size:1rem}.hero .actions{gap:16px}.hero .btn{padding:11px 14px}section{padding:35px 0}.wrap{width:91vw}.tools,.note,.toolbar,.opt{padding:15px}.opt{grid-template-columns:1fr 1fr}.opt div:first-child{grid-column:span 2}.opt strong{font-size:1rem}footer .wrap{grid-template-columns:1fr;gap:10px}footer h2{max-width:none}.tools>div{max-width:100%}select{font-size:.93rem}.brand{gap:6px;font-size:.875rem}.icon{width:26px}nav a{font-size:.85rem}
+.tbox table,.tbox tbody{display:block}.tbox thead{display:none}.tbox tr{display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 14px 12px;border-top:1px solid var(--line)}.tbox th,.tbox td{display:block;padding:5px 1px;border:0;font-size:.94rem}.tbox th{grid-column:1/-1}.tbox td::before{display:block;content:attr(data-campo);font:normal .8rem/1.5 Arial,sans-serif;color:var(--muted)}.tbox td{overflow-wrap:anywhere}.seg button{padding:8px 12px}.toolbar{gap:10px}.toolbar button{font-size:.9rem}.testhead .actions{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{nav,.hero svg,.hero .actions,.toolbar,footer,section+section,.tools button[aria-pressed=false]{display:none}header,.hero,.board{background:white;color:black;display:block;box-shadow:none;padding:0}.hero .eyebrow,.lead{color:var(--ink)}h1{font-size:28pt}h1 span{font-size:16pt}.hero .lead{max-width:none;margin-bottom:0}section{padding:20px 0}.wrap{width:100%}.board{break-inside:avoid}select{border:0;background:white;white-space:normal}.tools>div:first-child{flex-basis:100%}body{background:white}.opt{padding:12px}th,td{padding:10px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Secciones"><div class="brand"><svg class="icon" viewBox="0 0 40 31" aria-hidden="true"><path fill="none" stroke="#e5b55c" stroke-width="4" d="M2 28 15 4l13 24M11 20h15M23 4h15M31 4v15"/></svg>Adrián Turcitu Cuadrado</div><div class="actions"><a href="#pruebas">Pruebas</a><a href="#perfil">Perfil</a><a href="https://www.linkedin.com/in/adriancuadrado/">LinkedIn</a></div></nav>
+<div class="hero"><div><div class="eyebrow">Electrónica de automoción</div><h1>Jarvis<span>Comparador de ECUs</span></h1>
+<p class="lead">Dos centralitas pueden compartir hardware y software y tener parámetros distintos. Prueba cómo Jarvis detecta la diferencia y cuándo deja la decisión en manos del técnico.</p>
+<div class="actions"><a class="btn" href="#demo">Probar Jarvis</a><a href="Jarvis_pruebas_ECU.pdf">Ver caso en PDF</a></div></div>
+<svg viewBox="0 0 530 342" aria-hidden="true">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#365268" stroke-width=".7" fill="none"/></pattern>
+<linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#567990"/><stop offset="1" stop-color="#1b364f"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#b9cddd"/><stop offset="1" stop-color="#48667d"/></linearGradient>
+<linearGradient id="pin"><stop stop-color="#f8d492"/><stop offset="1" stop-color="#ba7d22"/></linearGradient>
+<g id="bolt"><ellipse rx="9" ry="5.6" fill="#15293d" stroke="#8caac0"/><ellipse cy="-2" rx="6" ry="3.3" fill="#c0d0da"/><path d="M-3 -3L3 -1M-3 -1L3 -3" stroke="#435e76" stroke-width="1.2"/></g>
+<g id="plug"><rect width="99" height="45" x="0" y="0" rx="4" stroke="#b3c2ca" fill="#0c1e30" stroke-width="1.6"/><path d="M5 38V6H94V38Z" stroke="#56758b" fill="#091624"/><path d="M8 36V9H91" stroke="#375266" fill="none"/><path d="M12 15H89M12 23H89M12 31H89" stroke="url(#pin)" stroke-width="3" stroke-dasharray="3 4"/></g>
+<g id="fin"><path d="M0 0L119 55V61L0 6Z" fill="#102a43"/><path d="M0 0L119 55L125 52L6 -3Z" fill="url(#rim)"/><path d="M119 55V61L125 58V52Z" fill="#294960"/></g>
+</defs>
+<rect x="34" y="10" width="468" height="319" fill="url(#grid)" opacity=".55"/>
+<g fill="none" stroke="#648199" stroke-width="1"><path d="M20 186L261 307 512 174M20 212L261 333M258 15L486 118V241M119 77L101 68H39M392 259L420 279H502" stroke-dasharray="4 5"/></g>
+<path d="M60 187L268 286 467 181V137L258 43 60 141Z" fill="#182f45" stroke="#7894a7" stroke-width="2"/>
+<path d="M60 142L268 238 467 137 258 43Z" fill="url(#top)" stroke="url(#rim)" stroke-width="2"/>
+<path d="M60 155L268 252 467 150M60 180L268 277 467 173" stroke="#6c8c9f" stroke-width="2" fill="none"/>
+<path d="M94 141L259 58 432 137 268 221Z" fill="#263e55" stroke="#95acba" stroke-width="2"/>
+<path d="M104 136L259 60 421 134 268 211Z" fill="url(#top)" stroke="#7696ad"/>
+<g transform="translate(126 134)"><use href="#fin"/><use href="#fin" x="14" y="-7"/><use href="#fin" x="28" y="-14"/><use href="#fin" x="42" y="-21"/><use href="#fin" x="56" y="-28"/><use href="#fin" x="70" y="-35"/><use href="#fin" x="84" y="-42"/><use href="#fin" x="98" y="-49"/><use href="#fin" x="112" y="-56"/></g>
+<path d="M77 154L51 169V219L256 315 285 299V249Z" fill="#14273b" stroke="#728da2" stroke-width="1.4"/>
+<path d="M77 154L51 169 256 265 285 249Z" fill="#354e65" stroke="#8ca3b2"/>
+<g transform="matrix(.96 .45 0 1 56 172)"><use href="#plug"/><use href="#plug" x="105"/></g>
+<g fill="#7392a5"><use href="#bolt" x="79" y="142"/><use href="#bolt" x="444" y="138"/><use href="#bolt" x="259" y="53"/><use href="#bolt" x="266" y="226"/></g>
+<g stroke="#e2b569" fill="none" stroke-width="1.5"><path d="M350 129L430 57H501M149 239L86 275H12"/><circle cx="350" cy="129" r="4" fill="#fad797"/><circle cx="149" cy="239" r="4" fill="#fad797"/></g>
+<g font-family="monospace" font-size="15" fill="#f3c574"><text x="433" y="49">ECU</text><text x="12" y="298">DEMO-A</text></g></svg></div>
+</div></header>
+<main class="wrap">
+<section id="demo"><div class="eyebrow">Comparación interactiva</div><h2>¿Qué variante corresponde?</h2>
+<p class="sub">Cambia de caso o selecciona una referencia. La identificación se compara por separado de la versión de parámetros (ZDC). Todos los datos son ficticios.</p>
+<div class="board"><div class="tools">
+<div><label for="scenario">Caso de prueba</label><select id="scenario"></select></div>
+<div><div class="lbl" id="choice">Selección de variante</div><div class="seg" role="group" aria-labelledby="choice" id="options"></div></div></div>
+<div class="tbox"><table aria-label="Lectura y referencias de centralita"><thead><tr><th>Origen</th><th>Dirección</th><th>Referencia</th><th>SW</th><th>HW</th><th>Índice</th><th>ZDC</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<div aria-live="polite"><div class="opt"><div><span class="lbl">Identificación</span><strong id="identity"></strong></div><div><span class="lbl">Parámetros ZDC</span><strong id="parameter"></strong></div><div><span class="lbl">Variante elegida</span><strong id="selected"></strong></div></div><p id="reason" class="note"></p></div>
+<div class="row toolbar"><span>La coincidencia de campos no certifica compatibilidad.</span><button id="print">Imprimir informe</button></div></div></section>
+<section id="pruebas"><div class="testhead"><div><div class="eyebrow">Control de calidad</div><h2>Una prueba para cada decisión</h2><p class="sub">Ejecuta los 12 casos o introduce un fallo simulado que elige la primera variante en caso de empate. Comprueba qué prueba lo detecta.</p></div>
+<div class="actions"><button id="check" class="solid">Ejecutar pruebas</button><button id="fault">Simular fallo</button></div></div>
+<output id="testSummary" aria-live="polite"></output><details id="testDetail"><summary>Resultados por caso</summary><div id="checks" class="checks"></div></details></section>
+</main><footer id="perfil"><div class="wrap"><div><div class="eyebrow">Sobre mí</div><h2>Adrián Turcitu Cuadrado</h2></div>
+<div><p>Soy técnico superior en Automoción. He trabajado con diagnosis, configuración de centralitas y validación de prototipos. Ahora coordino un equipo técnico y curso Desarrollo de Aplicaciones Multiplataforma.</p>
+<p>Jarvis nació de una pregunta práctica. ¿Cómo explicar al equipo qué ha cambiado entre dos configuraciones? Esta demo aísla las reglas de comparación y trabaja con datos de ejemplo ya estructurados.</p>
+<div class="actions"><a href="https://www.linkedin.com/in/adriancuadrado/">Perfil de LinkedIn</a><a href="Jarvis_pruebas_ECU.pdf" download>Descargar caso de prueba</a></div></div></div></footer>
+<script>
+'use strict';
+/* DATOS Y REGLAS */
+const el = id => document.getElementById(id);
+const codigo = i => 'ECU-' + String(i+1).padStart(2,'0');
+const crear = (tag,contenido) => {const a=document.createElement(tag);a.textContent=contenido;return a;};
+const guias=[
+ 'La identificación y la versión de parámetros coinciden con la referencia seleccionada.',
+ 'La lectura indica SW 1.3 y la referencia SW 1.2. La parametrización coincide. Conviene revisar el cambio de software.',
+ 'Aunque el hardware conserva la referencia HW-A, su índice cambia de 01 a 02. La identificación difiere.',
+ 'La versión leída es 0002 y la de referencia es 0001. Revisar únicamente el software y el hardware ocultaría este cambio.',
+ 'Sin versión de software informada, la identificación queda incompleta. Un dato ausente no demuestra una diferencia.',
+ 'Falta la versión de parámetros en la lectura. Hace falta una lectura completa para evaluar el ZDC.',
+ 'La referencia no contiene una versión ZDC interpretable. El resultado queda sin comparar.',
+ 'La dirección de la lectura no figura en las referencias. No se asigna una variante de otra dirección.',
+ 'La dirección coincide, pero la referencia de hardware no. Para elegir una variante hace falta evidencia adicional.',
+ 'Las dos referencias comparten identificación. Hace falta otra fuente para elegir entre A y B. Prueba las dos opciones para ver por qué importa.',
+ 'Se ha elegido la variante B manualmente. Seleccionar una referencia necesita justificación independiente.',
+ 'La segunda referencia coincide en todos los campos de identificación. La coincidencia exacta tiene prioridad sobre el orden de las filas.'
+];
+const datos = r => [r.address,r.pn,r.sw,r.hw,r.hi,r.zdc ? (r.zdc[0]?.match(/_(\d{4})\./)?.[1]||'Ilegible') : r.pv];
+const labels = ['Dirección','Referencia','SW','HW','Índice','ZDC'];
+const tipo = t => t==='Coincide'?'ok':'warn';
+function mostrar(i,elegida=casos[i].eleccion){
+  const c=casos[i], r=comparar(c.lectura,c.referencias,elegida);
+  el('scenario').value=String(i);
+  el('options').replaceChildren();
+  for(const id of [null,...c.referencias.map(x=>x.id).sort()]){
+    const b=crear('button',id??'Automática');
+    b.setAttribute('aria-pressed',String(id===elegida));
+    b.disabled=id!==null && !c.referencias.find(x=>x.id===id&&x.address===c.lectura.address);
+    b.onclick=()=>{mostrar(i,id);el('options').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    el('options').append(b);
+  }
+  const base=datos(c.lectura);
+  el('matrix').replaceChildren();
+  for(const item of [c.lectura,...c.referencias]){
+    const fila=document.createElement('tr');
+    if(item.id && item.id===r.id)fila.className='active';
+    const th=crear('th',item.id?'Variante '+item.id:'Lectura');th.scope='row';fila.append(th);
+    datos(item).forEach((v,k)=>{
+      const td=crear('td',informado(v)?v:'Sin dato');
+      td.dataset.campo=labels[k];
+      if(v!==base[k])td.className='diff';
+      fila.append(td);
+    });
+    el('matrix').append(fila);
+  }
+  el('identity').textContent=r.estado;
+  el('parameter').textContent=r.zdc;
+  el('identity').className=tipo(r.estado);
+  el('parameter').className=tipo(r.zdc);
+  el('selected').textContent=r.id?r.id+(r.manual?' · manual':' · automática'):'Pendiente';
+  let nota=guias[i];
+  if(i===9||i===10)nota=!elegida?guias[9]:elegida==='A'?'Con A, la versión leída y la esperada son 0001. La coincidencia por sí sola no justifica la elección de A.':'Con B, la lectura es 0001 y la versión de referencia es 0002. La selección manual deja al descubierto una diferencia ZDC.';
+  if(i===8&&r.manual)nota='Al seleccionar A manualmente, se hace visible que el hardware de la lectura difiere de la referencia.';
+  if(i===11&&r.manual)nota=r.id==='A'?'La variante A coincide en identificación y parámetros.':'B tiene otra versión de software y otros parámetros. La selección manual prevalece sobre la automática.';
+  el('reason').textContent=nota;
+}
+casos.forEach((c,i)=>el('scenario').add(new Option(codigo(i)+' · '+c.nombre,String(i))));
+el('scenario').onchange=ev=>mostrar(Number(ev.target.value));
+el('print').onclick=()=>window.print();
+function evaluar(fallo,abrir){
+  let buenas=0;const fallan=[];
+  el('checks').replaceChildren();
+  casos.forEach((c,i)=>{
+    const normal=comparar(c.lectura,c.referencias,c.eleccion);
+    const salida=fallo&&!normal.id&&c.referencias.length>1
+     ?comparar(c.lectura,c.referencias,c.referencias[0].id):normal;
+    const correcto=Object.keys(c.objetivo).every(k=>salida[k]===c.objetivo[k]);
+    if(correcto)buenas++;else fallan.push(codigo(i));
+    const b=crear('button','');
+    const status=crear('b',codigo(i)+(correcto?' · OK':' · FALLO'));
+    status.className=correcto?'ok':'warn';b.className='check';b.append(status,crear('span',c.nombre));
+    b.onclick=()=>{mostrar(i);el('demo').scrollIntoView();el('scenario').focus({preventScroll:true})};
+    el('checks').append(b);
+  });
+  const resumen=el('testSummary');
+  resumen.textContent=(fallo?'Simulación · ':'')+buenas+' de '+casos.length+' pruebas superadas.'+(fallan.length?' Falla '+fallan.join(', ')+'. Se eligió una variante sin resolver el empate.':'');
+  resumen.style.color=fallan.length?'#894608':'';
+  if(abrir)el('testDetail').open=true;
+}
+el('check').onclick=()=>evaluar(false,true);
+el('fault').onclick=()=>evaluar(true,true);
+mostrar(9);evaluar(false,false);
+</script></body></html>
